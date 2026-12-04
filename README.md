@@ -18,6 +18,23 @@ This repository documents my journey toward becoming an Automation Engineer thro
 - Data processing
 - Automation workflows
 
+### 03 - Webhooks and Event-Driven Automation
+
+**Technologies:** Python, Flask, Pytest, HTTP, JSON
+
+Built a Flask webhook receiver for real estate lead management automation.
+
+Key features:
+- HTTP POST endpoint for incoming webhook events
+- JSON payload validation
+- Duplicate event detection (idempotency)
+- HTTP error handling
+- Automated tests with Pytest
+
+**Test results:** 6 automated tests passed.
+
+[View Project](./03-webhooks/)
+
 ## Technologies
 
 - Python
