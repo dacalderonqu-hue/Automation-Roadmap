@@ -11,7 +11,9 @@ try:
 
     print("Name: ", customer.get("name"))
     print("Email: ", customer.get("email"))
-
+    print("Company: ", customer.get("company", {}).get("name"))
+except requests.exceptions.ConnectionError:
+    print("Could not connect to the API.")
 except requests.exceptions.Timeout:
     print("The request timed out.")
 except requests.exceptions.HTTPError as error:
