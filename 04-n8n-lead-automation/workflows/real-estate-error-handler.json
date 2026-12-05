@@ -1,0 +1,183 @@
+{
+  "name": "Real Estate Lead Automation - Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "055ce687-3e17-446a-a511-25e03a12838c",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "dacalderon.qu@gmail.com",
+        "subject": "ERROR: Real Estate Lead Automation Failed",
+        "emailType": "text",
+        "message": "={{\n\"REAL ESTATE AUTOMATION FAILURE\\n\\n\" +\n\"Workflow: \" + ($json.workflow?.name || \"Unknown\") + \"\\n\" +\n\"Execution ID: \" + ($json.execution?.id || \"Unknown\") + \"\\n\" +\n\"Failed Node: \" + ($json.execution?.lastNodeExecuted || \"Unknown\") + \"\\n\" +\n\"Error Message: \" + ($json.execution?.error?.message || \"No error message available\") + \"\\n\\n\" +\n\"Please inspect the failed execution in n8n.\"\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "21e71be2-8449-4b6e-8f85-c123e546229a",
+      "name": "Send a message",
+      "webhookId": "b1d879a5-53f7-4531-af52-144251aac69c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9Ger7Bd1QK7UtHdr",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM",
+          "mode": "list",
+          "cachedResultName": "Real Estate Automation Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Execution Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $now.toISO() }}",
+            "event_id": "={{ $('Error Trigger').item.json.execution.id }}",
+            "workflow_status": "technical_failure",
+            "failed_node": "={{ $('Error Trigger').item.json.execution.lastNodeExecuted }}",
+            "error_message": "={{ $('Error Trigger').item.json.execution.error.message }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "event_id",
+              "displayName": "event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead_email",
+              "displayName": "lead_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "workflow_status",
+              "displayName": "workflow_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "failed_node",
+              "displayName": "failed_node",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error_message",
+              "displayName": "error_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        0
+      ],
+      "id": "f6fe137e-d8e0-4453-8297-0fe5410d59fc",
+      "name": "Append row in sheet",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VRka2lJmlNMF7ZUl",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "4c436d20-27e9-4312-8988-4d3098875be7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7efee5d4f545739959c1f72a32d4b6238f520d63fc7f9d97dc60786c1f345592"
+  },
+  "nodeGroups": [],
+  "id": "jibU5Vmp7kxWHCJ0",
+  "tags": []
+}

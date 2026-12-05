@@ -1,0 +1,10 @@
+﻿{
+  "event_id": "lead-001",
+  "event": "lead.created",
+  "data": {
+    "name": "John Smith",
+    "email": "new.lead@example.com",
+    "property_type": "Apartment",
+    "budget": 150000
+  }
+}

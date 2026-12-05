@@ -1,0 +1,10 @@
+﻿{
+  "event_id": "lead-production-test-001",
+  "event": "lead.created",
+  "data": {
+    "name": "Sarah Johnson",
+    "email": "sarah.johnson@example.com",
+    "property_type": "House",
+    "budget": 185000
+  }
+}

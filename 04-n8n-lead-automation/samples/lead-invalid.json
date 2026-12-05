@@ -1,0 +1,10 @@
+﻿{
+  "event_id": "lead-002",
+  "event": "lead.created",
+  "data": {
+    "name": "",
+    "email": "invalid-email",
+    "property_type": "Apartment",
+    "budget": 0
+  }
+}

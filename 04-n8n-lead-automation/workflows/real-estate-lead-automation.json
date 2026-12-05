@@ -1,0 +1,1523 @@
+{
+  "name": "Real Estate Lead Intake Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "real-estate-leads",
+        "authentication": "headerAuth",
+        "options": {
+          "responseCode": {
+            "values": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -544,
+        192
+      ],
+      "id": "1c23c701-29fd-47f6-bd33-e6dfea2013f9",
+      "name": "Webhook",
+      "webhookId": "9de36033-053d-4231-a21e-190f4011487c",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YRIZ7trYJgv4KSCH",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bc1353dd-4a9e-4e5f-ac85-84efc966236f",
+              "name": "event_id",
+              "value": "={{ $json.body.event_id }}",
+              "type": "string"
+            },
+            {
+              "id": "08cd7c5e-7548-4ed0-b966-912aff3f8df9",
+              "name": "full_name",
+              "value": "={{ $json.body.data.name }}",
+              "type": "string"
+            },
+            {
+              "id": "de68d251-90eb-4960-852c-5b058366e21b",
+              "name": "email",
+              "value": "={{ $json.body.data.email}}",
+              "type": "string"
+            },
+            {
+              "id": "154cea82-4f6d-4b68-903b-a8140aa2c089",
+              "name": "property_type",
+              "value": "={{ $json.body.data.property_type }}",
+              "type": "string"
+            },
+            {
+              "id": "2ddb0f18-e9ef-4d2b-958b-a16445595bc2",
+              "name": "budget",
+              "value": "={{ $json.body.data.budget }}",
+              "type": "number"
+            },
+            {
+              "id": "e5ffbfb3-7123-4e3e-b32b-ffec0f0fdd35",
+              "name": "source",
+              "value": "website",
+              "type": "string"
+            },
+            {
+              "id": "785c2dfc-9f13-4e27-9847-4c7f84c63064",
+              "name": "status",
+              "value": "new",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -288,
+        192
+      ],
+      "id": "208bed74-6e75-4da8-a27a-5bb1c58f727c",
+      "name": "Normalize Lead Data"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1813e577-ea25-4049-8e6e-e661ff7091af",
+              "leftValue": "={{ $json.full_name }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "461197c7-3bf8-4f0f-aef2-b3fb41951e2e",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "f287f6db-75f8-4fa4-8cc5-e0d1220c30bf",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "@",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "5eea9e8d-1a2a-4400-b86d-22968fa49c94",
+              "leftValue": "={{ $json.budget }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        384,
+        0
+      ],
+      "id": "018747fd-d225-4304-bff8-f563663b602b",
+      "name": "Validate Lead"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5663cb31-13f5-4286-b9ce-da35785eae4d",
+              "name": "event_id",
+              "value": "={{ $json.event_id }}",
+              "type": "string"
+            },
+            {
+              "id": "037664e7-f46a-4275-b619-c2b8368a5fe7",
+              "name": "lead_name",
+              "value": "={{ $json.full_name }}",
+              "type": "string"
+            },
+            {
+              "id": "8abf4f9a-f2c5-4a3e-81aa-ea22373421b6",
+              "name": "lead_email",
+              "value": "={{ $json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "b9a60b7c-3c5e-4761-bd99-a758e666fa7d",
+              "name": "review_reason",
+              "value": "Invalid or incomplete lead data",
+              "type": "string"
+            },
+            {
+              "id": "31223029-4fa6-48c7-bca8-d9ce1694fc29",
+              "name": "review_status",
+              "value": "manual_review_required",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        576,
+        16
+      ],
+      "id": "82ce2e52-d0d1-4ab1-8731-4e575186f13e",
+      "name": "Prepare Review Notification"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "821f4697-28d8-41bf-8098-485fb5746579",
+              "name": "lead_event_id",
+              "value": "={{ $json.event_id }}",
+              "type": "string"
+            },
+            {
+              "id": "051ebaa9-85d3-4fde-a467-5cba116b3c87",
+              "name": "lead_full_name",
+              "value": "={{ $json.full_name}}",
+              "type": "string"
+            },
+            {
+              "id": "35035587-afce-41b0-a7c2-d9a6c9f1aff2",
+              "name": "lead_email",
+              "value": "={{ $json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "a9463859-e607-41fb-a771-9906fdf5d8dd",
+              "name": "lead_property_type",
+              "value": "={{ $json.property_type }}",
+              "type": "string"
+            },
+            {
+              "id": "1b2a622c-9bfe-46b0-b391-f659a7f69123",
+              "name": "lead_budget",
+              "value": "={{ $json.budget }}",
+              "type": "number"
+            },
+            {
+              "id": "79f0ec56-d15d-4767-83b2-bc2f778a2af4",
+              "name": "lead_status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "cb52ca57-14bb-4109-b25d-39c4ef0accc1",
+              "name": "lead_created_at",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        576,
+        -160
+      ],
+      "id": "8430289c-7b6c-4048-9ee5-d733bb024ad4",
+      "name": "Prepare Lead for CRM"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "19zUtBAGja9gMRF3B3ipyIv9xb3C85jnZwJZqifvtzJ0",
+          "mode": "list",
+          "cachedResultName": "Real Estate Leads CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19zUtBAGja9gMRF3B3ipyIv9xb3C85jnZwJZqifvtzJ0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19zUtBAGja9gMRF3B3ipyIv9xb3C85jnZwJZqifvtzJ0/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "email",
+              "lookupValue": "={{ $json.lead_email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        800,
+        -160
+      ],
+      "id": "66c37043-e386-4314-b52c-9a6facbabcf0",
+      "name": "Find Existing Lead",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VRka2lJmlNMF7ZUl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "d18a6216-5f04-46a2-8bb5-f5f0655f1bc4",
+              "leftValue": "={{ $json.row_number }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1168,
+        -352
+      ],
+      "id": "5995a9cf-f8d3-4fef-ad87-2bd5701322d1",
+      "name": "Check Existing Lead"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        976,
+        -352
+      ],
+      "id": "8e463389-361d-422c-ae54-5f047e7ae785",
+      "name": "Combine Lead and Lookup"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "19zUtBAGja9gMRF3B3ipyIv9xb3C85jnZwJZqifvtzJ0",
+          "mode": "list",
+          "cachedResultName": "Real Estate Leads CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19zUtBAGja9gMRF3B3ipyIv9xb3C85jnZwJZqifvtzJ0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19zUtBAGja9gMRF3B3ipyIv9xb3C85jnZwJZqifvtzJ0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $json.row_number }}",
+            "event_id": "={{ $json.lead_event_id }}",
+            "full_name": "={{ $json.lead_full_name }}",
+            "email": "={{ $json.lead_email }}",
+            "property_type": "={{ $json.lead_property_type }}",
+            "budget": "={{ $json.lead_budget }}",
+            "status": "={{ $json.lead_status }}",
+            "created_at": "={{ $json.lead_created_at }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "event_id",
+              "displayName": "event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "property_type",
+              "displayName": "property_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1360,
+        -480
+      ],
+      "id": "e3039f13-0964-4b9e-9f4d-5cecbea5ca37",
+      "name": "Update row in sheet",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VRka2lJmlNMF7ZUl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "19zUtBAGja9gMRF3B3ipyIv9xb3C85jnZwJZqifvtzJ0",
+          "mode": "list",
+          "cachedResultName": "Real Estate Leads CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19zUtBAGja9gMRF3B3ipyIv9xb3C85jnZwJZqifvtzJ0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19zUtBAGja9gMRF3B3ipyIv9xb3C85jnZwJZqifvtzJ0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "event_id": "={{ $json.lead_event_id }}",
+            "full_name": "={{ $json.lead_full_name }}",
+            "email": "={{ $json.lead_email }}",
+            "property_type": "={{ $json.lead_property_type }}",
+            "budget": "={{ $json.lead_budget }}",
+            "status": "={{ $json.lead_status }}",
+            "created_at": "={{ $json.lead_created_at }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "event_id",
+              "displayName": "event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "property_type",
+              "displayName": "property_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1360,
+        -336
+      ],
+      "id": "c5f88d93-7ed3-4670-b697-c6dc78674122",
+      "name": "Append row in sheet",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VRka2lJmlNMF7ZUl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "dacalderon.qu@gmail.com",
+        "subject": "Action Required: Invalid Real Estate Lead",
+        "emailType": "text",
+        "message": "={{\n\"An invalid or incomplete real estate lead was received.\\n\\n\" +\n\"Lead name: \" + ($json.lead_name || \"Not provided\") + \"\\n\" +\n\"Lead email: \" + ($json.lead_email || \"Not provided\") + \"\\n\" +\n\"Event ID: \" + ($json.event_id || \"Not provided\") + \"\\n\" +\n\"Reason: \" + $json.review_reason + \"\\n\\n\" +\n\"Please review this lead manually.\"\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        800,
+        16
+      ],
+      "id": "d17eabdb-625a-411a-823f-e0629b537cb0",
+      "name": "Send a message",
+      "webhookId": "df571ef0-f5a7-45ce-ad56-fc9bbda481a3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "9Ger7Bd1QK7UtHdr",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM",
+          "mode": "list",
+          "cachedResultName": "Real Estate Automation Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Execution Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $now.toISO() }}",
+            "event_id": "={{ $('Prepare Lead for CRM').item.json.lead_event_id }}",
+            "lead_email": "={{ $('Prepare Lead for CRM').item.json.lead_email }}",
+            "workflow_status": "success_updated"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "event_id",
+              "displayName": "event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead_email",
+              "displayName": "lead_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "workflow_status",
+              "displayName": "workflow_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "failed_node",
+              "displayName": "failed_node",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error_message",
+              "displayName": "error_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1584,
+        -480
+      ],
+      "id": "a8bbd37f-04d0-494d-a4b4-89b121baa363",
+      "name": "Append row in sheet1",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VRka2lJmlNMF7ZUl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM",
+          "mode": "list",
+          "cachedResultName": "Real Estate Automation Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Execution Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $now.toISO() }}",
+            "event_id": "={{ $('Prepare Lead for CRM').item.json.lead_event_id }}",
+            "lead_email": "={{ $('Prepare Lead for CRM').item.json.lead_email }}",
+            "workflow_status": "success_created"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "event_id",
+              "displayName": "event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead_email",
+              "displayName": "lead_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "workflow_status",
+              "displayName": "workflow_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "failed_node",
+              "displayName": "failed_node",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error_message",
+              "displayName": "error_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1584,
+        -336
+      ],
+      "id": "4adf9b9a-566c-488f-9bee-9ef550734913",
+      "name": "Append row in sheet2",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VRka2lJmlNMF7ZUl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM",
+          "mode": "list",
+          "cachedResultName": "Real Estate Automation Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Execution Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $now.toISO() }}",
+            "event_id": "={{ $('Prepare Review Notification').item.json.event_id }}",
+            "lead_email": "={{ $('Prepare Review Notification').item.json.lead_email }}",
+            "workflow_status": "rejected_invalid_data",
+            "error_message": "={{ $('Prepare Review Notification').item.json.review_reason }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "event_id",
+              "displayName": "event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead_email",
+              "displayName": "lead_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "workflow_status",
+              "displayName": "workflow_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "failed_node",
+              "displayName": "failed_node",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error_message",
+              "displayName": "error_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1024,
+        16
+      ],
+      "id": "20e67fb6-21c8-4663-be0e-2005a094efca",
+      "name": "Append row in sheet3",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VRka2lJmlNMF7ZUl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {
+          "clashHandling": {
+            "values": {
+              "resolveClash": "preferInput1"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        16,
+        32
+      ],
+      "id": "ec1528f9-4b0a-4637-bab1-9c13683936af",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM",
+          "mode": "list",
+          "cachedResultName": "Real Estate Automation Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 892546669,
+          "mode": "list",
+          "cachedResultName": "Processed Events",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM/edit#gid=892546669"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "event_id",
+              "lookupValue": "={{ $json.event_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -96,
+        192
+      ],
+      "id": "bb46fcab-ccfc-4410-94b2-98c690493336",
+      "name": "Find Processed Event",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VRka2lJmlNMF7ZUl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "d3d5ba11-ac69-48b4-95bc-02c2583f6d8d",
+              "leftValue": "={{ $json.processing_status }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        192,
+        -16
+      ],
+      "id": "740f1987-54f0-4e58-bf9e-1a21459347cc",
+      "name": "Check Duplicate Event"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM",
+          "mode": "list",
+          "cachedResultName": "Real Estate Automation Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 892546669,
+          "mode": "list",
+          "cachedResultName": "Processed Events",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM/edit#gid=892546669"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "event_id": "={{ $('Prepare Lead for CRM').item.json.lead_event_id }}",
+            "processing_status": "=processed",
+            "processed_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "event_id",
+              "displayName": "event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "payload_hash",
+              "displayName": "payload_hash",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processing_status",
+              "displayName": "processing_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1808,
+        -480
+      ],
+      "id": "06ea1cad-95c5-4cb3-aff0-40d142d60e3a",
+      "name": "Register Updated Event",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VRka2lJmlNMF7ZUl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM",
+          "mode": "list",
+          "cachedResultName": "Real Estate Automation Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 892546669,
+          "mode": "list",
+          "cachedResultName": "Processed Events",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM/edit#gid=892546669"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "event_id": "={{ $('Prepare Lead for CRM').item.json.lead_event_id }}",
+            "processing_status": "processed",
+            "processed_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "event_id",
+              "displayName": "event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "payload_hash",
+              "displayName": "payload_hash",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processing_status",
+              "displayName": "processing_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1808,
+        -336
+      ],
+      "id": "db709fd9-a69c-4aaa-92e7-aa5af8060045",
+      "name": "Register Created Event",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VRka2lJmlNMF7ZUl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM",
+          "mode": "list",
+          "cachedResultName": "Real Estate Automation Logs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 892546669,
+          "mode": "list",
+          "cachedResultName": "Processed Events",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1T4FfQk7JKvaSwJdZ0PaPtvscrXfYrGTrQabCGEiQpSM/edit#gid=892546669"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "event_id": "={{ $('Prepare Review Notification').item.json.event_id }}",
+            "processing_status": "rejected",
+            "processed_at": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "event_id",
+              "displayName": "event_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "payload_hash",
+              "displayName": "payload_hash",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processing_status",
+              "displayName": "processing_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1248,
+        16
+      ],
+      "id": "ffd2017c-2bfe-46f9-b2b9-0b73c3f84b91",
+      "name": "Append row in sheet4",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VRka2lJmlNMF7ZUl",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Lead Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Lead Data": {
+      "main": [
+        [
+          {
+            "node": "Find Processed Event",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Lead": {
+      "main": [
+        [
+          {
+            "node": "Prepare Lead for CRM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Review Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Lead for CRM": {
+      "main": [
+        [
+          {
+            "node": "Combine Lead and Lookup",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Find Existing Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Existing Lead": {
+      "main": [
+        [
+          {
+            "node": "Combine Lead and Lookup",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Combine Lead and Lookup": {
+      "main": [
+        [
+          {
+            "node": "Check Existing Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Existing Lead": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Review Notification": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Check Duplicate Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Processed Event": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Check Duplicate Event": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Validate Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Register Updated Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Register Created Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet3": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "jibU5Vmp7kxWHCJ0",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "eb1a6d98-d6db-4ee7-a330-8310adf516ad",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7efee5d4f545739959c1f72a32d4b6238f520d63fc7f9d97dc60786c1f345592"
+  },
+  "nodeGroups": [],
+  "id": "F3JG68dZlMrTpfKF",
+  "tags": []
+}
