@@ -1,26 +1,39 @@
-# Automation Engineering Roadmap
+# Automation Engineering Portfolio
 
 Welcome to my Automation Engineering portfolio.
 
-This repository documents my journey toward becoming an Automation Engineer through practical exercises, projects, and continuous learning.
+This repository documents my journey toward becoming an Automation Engineer through hands-on projects focused on API integrations, event-driven systems, workflow automation, data processing, and software testing.
 
-## Learning Path
+My objective is to design and build reliable automation solutions that solve practical business problems using Python, n8n, APIs, databases, and modern development tools.
 
-### 01 - First API
+## Projects
 
-- HTTP fundamentals
-- Python Requests library
-- GET and POST requests
-- Response handling
-- Error handling
+### 01 - First API Integration
+
+**Technologies:** Python, Requests, REST API, JSON
+
+A foundational project focused on communicating with external APIs using Python.
+
+**Key features:**
+- HTTP GET requests.
+- JSON response handling.
+- Extracting and displaying structured information.
+- Basic API integration.
 
 [View Project](./01-first-api/)
 
 ### 02 - API Simulator
 
-- API integration exercises
-- Data processing
-- Automation workflows
+**Technologies:** Python, Requests, REST API, JSON
+
+A project simulating the submission of customer information to an external API.
+
+**Key features:**
+- HTTP POST requests.
+- JSON payload creation.
+- API response handling.
+- Simulated resource creation.
+- HTTP status code validation.
 
 [View Project](./02-api-simulator/)
 
@@ -28,15 +41,14 @@ This repository documents my journey toward becoming an Automation Engineer thro
 
 **Technologies:** Python, Flask, Pytest, HTTP, JSON
 
-Built a Flask webhook receiver for real estate lead management automation.
+Built a webhook receiver for real estate lead management automation.
 
-Key features:
-
-- HTTP POST endpoint for incoming webhook events
-- JSON payload validation
-- Duplicate event detection (idempotency)
-- HTTP error handling
-- Automated tests with Pytest
+**Key features:**
+- HTTP POST endpoint for incoming webhook events.
+- JSON payload validation.
+- Duplicate event detection (idempotency).
+- HTTP error handling.
+- Automated testing with Pytest.
 
 **Test results:** 6 automated tests passed.
 
@@ -48,35 +60,75 @@ Key features:
 
 Built an event-driven business automation workflow for real estate lead management.
 
-Key features:
+**Key features:**
+- Webhook-based lead intake.
+- Automatic data normalization and validation.
+- Google Sheets CRM integration.
+- Existing customer updates and new lead creation.
+- Duplicate event protection.
+- Automated email notifications.
+- Centralized error handling.
+- Execution logging and retry policies.
+- Header authentication.
 
-- Webhook-based lead intake
-- Automatic data normalization and validation
-- Google Sheets CRM integration
-- Existing customer updates and new lead creation
-- Duplicate event protection
-- Automated email notifications
-- Centralized error handling
-- Execution logging
-- Retry policies
-- Header authentication
-
-**Testing:** Validated lead processing, duplicate protection, authentication, error notifications, and production webhook execution.
+**Testing:** Validated lead processing, duplicate protection, authentication, error notifications, and webhook execution.
 
 [View Project](./04-n8n-lead-automation/)
 
-## Technologies
+### 05 - Python Reporting Engine
 
-- Python
-- REST APIs
-- Flask
-- Pytest
-- n8n
-- Docker
-- Google Sheets
-- Git and GitHub
-- VS Code
+**Technologies:** Python, Requests, Pandas, Pytest, REST API, CSV
 
-## Objective
+Developed a modular Python application that retrieves data from an external API, processes records, and generates CSV reports.
 
-Build practical automation solutions, develop strong programming fundamentals, and create a portfolio demonstrating real-world automation engineering skills.
+**Key features:**
+- External API integration.
+- Data cleaning and transformation using Pandas.
+- Duplicate record removal.
+- CSV report generation.
+- Structured logging.
+- Exception handling.
+- Modular application architecture.
+- Unit and integration testing.
+
+**Test results:** 8 automated tests passed.
+
+[View Project](./05-python-reporting-engine/)
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Workflow Automation | n8n |
+| API Integration | REST APIs, HTTP, JSON |
+| Web Frameworks | Flask |
+| Data Processing | Pandas, CSV |
+| Databases | PostgreSQL (upcoming) |
+| Testing | Pytest |
+| Infrastructure | Docker |
+| Version Control | Git, GitHub |
+| Development Environment | VS Code, PowerShell |
+
+## Engineering Focus
+
+My learning path focuses on developing practical skills in:
+
+- Business process automation.
+- API integration and communication.
+- Event-driven architectures and webhooks.
+- Data processing and reporting.
+- Database integration.
+- Error handling and logging.
+- Automated testing and debugging.
+- Building maintainable and reusable applications.
+
+## Roadmap
+
+The next stage of this portfolio will focus on database engineering and automation using Python and PostgreSQL.
+
+Future projects will progressively explore more advanced integrations, automation architectures, and end-to-end business process solutions.
+
+---
+
+**Portfolio:** [Automation Roadmap on GitHub](https://github.com/dacalderonqu-hue/Automation-Roadmap)
