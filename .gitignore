@@ -19,3 +19,7 @@ env/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Project 05 generated files
+05-python-reporting-engine/logs/
+05-python-reporting-engine/reports/*.csv
