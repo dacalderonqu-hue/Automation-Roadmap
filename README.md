@@ -2,7 +2,7 @@
 
 Welcome to my Automation Engineering portfolio.
 
-This repository documents my journey toward becoming an Automation Engineer through hands-on projects focused on API integrations, event-driven systems, workflow automation, data processing, and software testing.
+This repository documents my journey toward becoming an Automation Engineer through hands-on projects focused on API integrations, event-driven systems, workflow automation, data processing, database engineering, and software testing.
 
 My objective is to design and build reliable automation solutions that solve practical business problems using Python, n8n, APIs, databases, and modern development tools.
 
@@ -95,6 +95,29 @@ Developed a modular Python application that retrieves data from an external API,
 
 [View Project](./05-python-reporting-engine/)
 
+### 06 - Python API-to-PostgreSQL Automation
+
+**Technologies:** Python, PostgreSQL, SQLAlchemy, Psycopg, Docker, Pandas, Pytest, REST API
+
+Developed an automated data ingestion pipeline that retrieves records from an external REST API, validates incoming data, stores records in PostgreSQL, and generates CSV execution reports.
+
+**Key features:**
+- External REST API integration.
+- Automated data validation.
+- PostgreSQL database integration.
+- SQLAlchemy and parameterized SQL queries.
+- Database transactions.
+- Duplicate prevention using unique constraints and `ON CONFLICT DO NOTHING`.
+- CRUD database operations.
+- Structured logging and exception handling.
+- Automated CSV reporting.
+- Docker-based PostgreSQL infrastructure.
+- Unit and integration testing.
+
+**Test results:** 11 automated tests passed.
+
+[View Project](./06-python-postgresql-automation/)
+
 ## Technology Stack
 
 | Category | Technologies |
@@ -104,9 +127,10 @@ Developed a modular Python application that retrieves data from an external API,
 | API Integration | REST APIs, HTTP, JSON |
 | Web Frameworks | Flask |
 | Data Processing | Pandas, CSV |
-| Databases | PostgreSQL (upcoming) |
+| Databases | PostgreSQL |
+| Database Tools | SQLAlchemy, Psycopg |
 | Testing | Pytest |
-| Infrastructure | Docker |
+| Infrastructure | Docker, Docker Compose |
 | Version Control | Git, GitHub |
 | Development Environment | VS Code, PowerShell |
 
@@ -118,16 +142,24 @@ My learning path focuses on developing practical skills in:
 - API integration and communication.
 - Event-driven architectures and webhooks.
 - Data processing and reporting.
-- Database integration.
+- Database integration and management.
 - Error handling and logging.
 - Automated testing and debugging.
+- Idempotent data processing.
 - Building maintainable and reusable applications.
 
 ## Roadmap
 
-The next stage of this portfolio will focus on database engineering and automation using Python and PostgreSQL.
+The first six projects establish a foundation in Python development, API integrations, event-driven automation, n8n workflows, data processing, and PostgreSQL database engineering.
 
-Future projects will progressively explore more advanced integrations, automation architectures, and end-to-end business process solutions.
+The next stage will focus on more advanced automation engineering concepts, including:
+
+- Scheduled and event-driven automation.
+- Advanced Python and PostgreSQL integrations.
+- Scalable data processing.
+- Production-oriented error handling and monitoring.
+- End-to-end business process automation.
+- Deployment and automation infrastructure.
 
 ---
 
