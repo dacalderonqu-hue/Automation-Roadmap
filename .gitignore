@@ -23,3 +23,7 @@ Thumbs.db
 # Project 05 generated files
 05-python-reporting-engine/logs/
 05-python-reporting-engine/reports/*.csv
+
+# Project 06 generated files
+06-python-postgresql-automation/logs/
+06-python-postgresql-automation/reports/*.csv

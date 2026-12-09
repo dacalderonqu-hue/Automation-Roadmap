@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+# Project 06 generated files
+06-python-postgresql-automation/logs/
+06-python-postgresql-automation/reports/*.csv
