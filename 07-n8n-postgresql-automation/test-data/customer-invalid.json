@@ -1,0 +1,8 @@
+{
+  "event_id": "evt-1002",
+  "event_type": "customer.created",
+  "external_customer_id": "cust-1002",
+  "full_name": "Robert Brown",
+  "email": "",
+  "phone": "+50688889999"
+}

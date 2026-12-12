@@ -1,0 +1,8 @@
+{
+  "event_id": "evt-1004",
+  "event_type": "customer.created",
+  "external_customer_id": "cust-1004",
+  "full_name": "Failure Test Customer",
+  "email": "failure.test@example.com",
+  "phone": "+50688881111"
+}

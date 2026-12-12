@@ -118,6 +118,28 @@ Developed an automated data ingestion pipeline that retrieves records from an ex
 
 [View Project](./06-python-postgresql-automation/)
 
+### 07 - n8n Customer Registration and PostgreSQL Automation
+
+**Technologies:** n8n, PostgreSQL, Docker, Gmail, SQL, Webhooks, PowerShell
+
+Built an event-driven customer registration automation system that receives webhook events, validates customer information, stores records in PostgreSQL, prevents duplicate event processing, and sends email notifications.
+
+**Key features:**
+- Authenticated webhook-based customer registration.
+- Required-field validation.
+- Atomic event processing using PostgreSQL Common Table Expressions (CTEs).
+- Customer creation and update operations.
+- Idempotency through unique event identifiers.
+- Duplicate event detection and handling.
+- Automated Gmail notifications.
+- Notification success and failure auditing in PostgreSQL.
+- Error handling that preserves successful customer registration when email delivery fails.
+- Structured SQL queries and database persistence.
+
+**Testing:** Successfully validated customer registration, duplicate events, invalid payloads, successful notifications, failed notifications, and database persistence through six manual integration scenarios.
+
+[View Project](./07-n8n-postgresql-automation/)
+
 ## Technology Stack
 
 | Category | Technologies |
@@ -146,11 +168,12 @@ My learning path focuses on developing practical skills in:
 - Error handling and logging.
 - Automated testing and debugging.
 - Idempotent data processing.
+- Transactional data operations.
 - Building maintainable and reusable applications.
 
 ## Roadmap
 
-The first six projects establish a foundation in Python development, API integrations, event-driven automation, n8n workflows, data processing, and PostgreSQL database engineering.
+The first seven projects establish a foundation in Python development, API integrations, event-driven automation, n8n workflows, data processing, PostgreSQL database engineering, and reliable business process automation.
 
 The next stage will focus on more advanced automation engineering concepts, including:
 
@@ -158,6 +181,7 @@ The next stage will focus on more advanced automation engineering concepts, incl
 - Advanced Python and PostgreSQL integrations.
 - Scalable data processing.
 - Production-oriented error handling and monitoring.
+- Automated notification recovery and retry mechanisms.
 - End-to-end business process automation.
 - Deployment and automation infrastructure.
 

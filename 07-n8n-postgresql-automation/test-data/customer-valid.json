@@ -1,0 +1,9 @@
+
+{
+  "event_id": "evt-1001",
+  "event_type": "customer.created",
+  "external_customer_id": "cust-1001",
+  "full_name": "Alice Johnson",
+  "email": "alice.johnson@example.com",
+  "phone": "+50688881234"
+}
